@@ -22,7 +22,6 @@ import java.util.List;
 @FieldDefaults(makeFinal = true,level = AccessLevel.PRIVATE)
 @Transactional
 public class ProjectServiceImpl implements ProjectService{
-    UserRepo userRepo;
     ProjectRepo projectRepo;
     ProjectMemberRepo projectMemberRepo;
     ProjectMapper projectMapper;
@@ -34,8 +33,8 @@ public class ProjectServiceImpl implements ProjectService{
 
     @Override
     public ProjectSummaryResponseWithUserInfo getProjectById(Long projectId, User user) {
-        return projectMapper.mapProjectToSummaryResponseWithUserInfo(getProjectWithId(projectId, user.getId()));
-
+        return projectMapper.mapProjectToSummaryResponseWithUserInfo(
+                getProjectWithId(projectId, user.getId()));
     }
 
     @Override
@@ -54,10 +53,7 @@ public class ProjectServiceImpl implements ProjectService{
                 .user(user)
                 .build();
         projectMemberRepo.save(projectMember);
-
         ProjectSummaryResponseWithUserInfo projectSummaryResponseWithUserInfo= projectMapper.projectToProjectResponse(project);
-
-
         return projectSummaryResponseWithUserInfo;
     }
 
@@ -69,6 +65,8 @@ public class ProjectServiceImpl implements ProjectService{
         return projectMapper.mapProjectToSummaryResponseWithUserInfo(project);
     }
     private Project getProjectWithId(Long projectId, Long userId) {
-        return projectRepo.getProjectById(userId, projectId,ProjectMemberRole.OWNER).orElseThrow(()-> new ResourceNotException("Project",projectId.toString()));
+        return projectRepo.getProjectById(
+                userId, projectId,ProjectMemberRole.OWNER).orElseThrow(
+                        ()-> new ResourceNotException("Project",projectId.toString()));
     }
 }
