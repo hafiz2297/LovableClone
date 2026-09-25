@@ -23,7 +23,6 @@ import java.io.IOException;
 public class JwtFilterChain extends OncePerRequestFilter {
 
     private final AuthUtils authUtils;
-    private final UserDetailsService userDetailsService;
 
     @Override
     protected void doFilterInternal(

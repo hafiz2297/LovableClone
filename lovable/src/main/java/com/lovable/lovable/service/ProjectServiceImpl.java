@@ -49,6 +49,7 @@ public class ProjectServiceImpl implements ProjectService{
 
         ProjectMember projectMember = ProjectMember.builder()
                 .project(project)
+                .id(projectMemberId)
                 .role(ProjectMemberRole.OWNER)
                 .user(user)
                 .build();
